@@ -1,14 +1,14 @@
-# OSS Maintainer Toolkit
+# OSS Maintainer Toolkit — Project Compass
 
-Small, dependency-free tools and practical templates for healthier open-source projects.
+An offline, dependency-free maintainer dashboard that turns a repository's missing essentials into a prioritized, actionable plan.
 
 [![Tests](https://github.com/averma6508/oss-maintainer-toolkit/actions/workflows/tests.yml/badge.svg)](https://github.com/averma6508/oss-maintainer-toolkit/actions/workflows/tests.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE) [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/)
 
 ## Why this exists
 
-Maintainers often have to reconstruct the same project-health checklist from scratch. This repository provides a tiny local audit command and reusable contributor-care templates, with no network calls, tokens, or runtime dependencies.
+Maintainers often have to reconstruct the same project-health checklist from scratch. Project Compass checks common repository files and creates a polished, filterable HTML report with practical next steps—no network calls, tokens, or runtime dependencies.
 
-It checks whether common project documents and contribution workflows are present. It does **not** judge project quality, measure adoption, or determine eligibility for any grant, service, or program. Be accurate about your project and its community; no checklist can guarantee approval.
+It checks file presence only and never reads file contents. It does **not** judge project quality, measure adoption, or determine eligibility for any grant, service, or program. Be accurate about your project and its community; no checklist can guarantee approval.
 
 ## Quick start
 
@@ -24,13 +24,21 @@ Emit machine-readable JSON:
 python -m oss_maintainer_toolkit /path/to/your/project --json
 ```
 
+Create an interactive, single-file HTML report:
+
+```bash
+python -m oss_maintainer_toolkit /path/to/your/project --html maintainer-report.html
+```
+
+Open `maintainer-report.html` in a browser to search and filter by status or category. The report is self-contained and works offline; repository data is not uploaded or transmitted.
+
 Run the toolkit's tests:
 
 ```bash
 python -m unittest discover -s tests -v
 ```
 
-The command exits `0` when every check passes and `1` when one or more files are missing. It prints each check and a summary; JSON output is suitable for scripts and CI.
+The command exits `0` when every check passes and `1` when one or more files are missing. Missing items include a priority and a concrete recommendation. JSON output is suitable for scripts and CI.
 
 ## What it checks
 
@@ -39,7 +47,7 @@ The command exits `0` when every check passes and `1` when one or more files are
 - Bug/feature issue forms and a pull-request template
 - A GitHub Actions test workflow
 
-The complete list is in [`oss_maintainer_toolkit/audit.py`](oss_maintainer_toolkit/audit.py). Checks are intentionally transparent and presence-only: adapt the checklist to your project instead of treating it as a score.
+The complete list is in [`oss_maintainer_toolkit/audit.py`](oss_maintainer_toolkit/audit.py). Checks are transparent and presence-only; priorities help plan work, not score projects or determine eligibility. Adapt the checklist to your project.
 
 ## Included templates
 
@@ -48,6 +56,7 @@ The complete list is in [`oss_maintainer_toolkit/audit.py`](oss_maintainer_toolk
 - Structured [bug](.github/ISSUE_TEMPLATE/bug_report.yml) and [feature request](.github/ISSUE_TEMPLATE/feature_request.yml) forms
 - A dependency-free [CI workflow](.github/workflows/tests.yml)
 - A practical [maintainer checklist](docs/maintainer-checklist.md)
+- A local-first, filterable [HTML action plan](oss_maintainer_toolkit/html_report.py)
 
 Templates are starting points, not a substitute for project-specific policies. Review and adapt them before using them in another repository.
 
