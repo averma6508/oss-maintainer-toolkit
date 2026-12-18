@@ -32,6 +32,22 @@ python -m oss_maintainer_toolkit /path/to/your/project --html maintainer-report.
 
 Open `maintainer-report.html` in a browser to search and filter by status or category. The report is self-contained and works offline; repository data is not uploaded or transmitted.
 
+## 30-second demo
+
+```bash
+git clone https://github.com/averma6508/oss-maintainer-toolkit.git
+cd oss-maintainer-toolkit
+python -m oss_maintainer_toolkit . --html /tmp/compass.html
+```
+
+Open `/tmp/compass.html`, filter to **Needs attention**, and pick a recommendation. Then point the same command at another local project to get its own action plan.
+
+## What makes it different
+
+- **Privacy by default:** inspects file names only; no account connection, upload, or network request.
+- **Action over scoring:** each missing item has a priority and a concrete next step, without claiming to measure project quality.
+- **Easy to adopt:** one Python command, no runtime dependencies, and a standalone report that works offline.
+
 Run the toolkit's tests:
 
 ```bash
